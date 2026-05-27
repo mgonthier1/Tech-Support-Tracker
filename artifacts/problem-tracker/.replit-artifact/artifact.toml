@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Problem Tracker"
+version = "1.0.0"
+id = "artifacts/problem-tracker"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20053
+
+[services.development]
+run = "pnpm --filter @workspace/problem-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/problem-tracker", "run", "build" ]
+publicDir = "artifacts/problem-tracker/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20053"
+BASE_PATH = "/"
